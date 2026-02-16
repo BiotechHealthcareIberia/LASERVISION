@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biotech | Panel Laservisión 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cargamos Lucide desde un CDN estable -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f8fafc; 
+            margin: 0; 
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .nav-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-btn.active { 
+            background-color: #2563eb; 
+            color: white; 
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2); 
+        }
+
+        .animate-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+
+        .volume-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .volume-card:hover {
+            border-color: #2563eb;
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.1);
+        }
+
+        .confidential-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        /* Estilos de Distintivos */
+        .badge-base {
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            display: inline-flex;
+            align-items: center;
+            margin-left: 8px;
+        }
+        .badge-upgrade { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; animation: pulse 2s infinite; }
+        .badge-special { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+        .badge-new { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        
+        /* Cartel de no devoluciones */
+        .no-returns-banner {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%;
+            background: #2563eb; cursor: pointer; border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: -8px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 6px; background: #e2e8f0; border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="text-slate-900 bg-slate-50 min-h-screen">
+
+    <div class="max-w-6xl mx-auto p-4 sm:p-8 lg:p-10 pb-20">
+        <!-- CABECERA -->
+        <header class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 gap-6">
+            <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-blue-600 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg shadow-sm">
+                        <i data-lucide="shield-check" class="w-3 h-3"></i> ACUERDO COMERCIAL 2026
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-900 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg shadow-sm">
+                        <i data-lucide="credit-card" class="w-3 h-3 text-emerald-400"></i> Pago 30 días d. implante
+                    </div>
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-black text-slate-900 tracking-tighter leading-none">Laservisión</h1>
+                <p class="text-slate-500 font-bold text-sm italic">Panel de Gestión Estratégica Biotech Healthcare</p>
+            </div>
+            
+            <nav class="flex bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 overflow-x-auto no-scrollbar w-full lg:w-auto">
+                <button onclick="showTab('catalog')" id="btn-catalog" class="nav-btn active px-8 py-2.5 rounded-xl text-xs font-bold uppercase whitespace-nowrap">Tarifa</button>
+                <button onclick="showTab('rappel')" id="btn-rappel" class="nav-btn px-8 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:bg-slate-50 uppercase whitespace-nowrap">Simulador Rappel</button>
+                <button onclick="showTab('logistic')" id="btn-logistic" class="nav-btn px-8 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:bg-slate-50 uppercase whitespace-nowrap">Logística</button>
+            </nav>
+        </header>
+
+        <!-- PESTAÑA: TARIFA -->
+        <div id="catalog" class="tab-content active space-y-8 animate-in">
+            <!-- TABLA DE PRECIOS -->
+            <div class="bg-white rounded-[40px] border border-slate-100 shadow-xl overflow-hidden">
+                <div class="p-8 border-b border-slate-50 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <h3 class="font-black text-2xl uppercase tracking-tighter text-slate-800">Tarifa Laservisión 2026</h3>
+                        <a href="https://biotechcalculators.com/" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 text-slate-600 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-slate-200 transition-colors shadow-sm">
+                            <i data-lucide="calculator" class="w-3 h-3 text-blue-600"></i> Login: Biotech Calculators
+                        </a>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                        <thead class="bg-slate-50/80 border-b font-bold text-slate-400 uppercase tracking-widest text-[10px]">
+                            <tr>
+                                <th class="p-6 text-left">Gama / Producto</th>
+                                <th class="p-6 text-right">Precio Neto Oferta (€)</th>
+                                <th class="p-6 text-left">Descripción / Especificación Técnica</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-list" class="divide-y divide-slate-50"></tbody>
+                    </table>
+                </div>
+                <div class="p-6 bg-slate-900 text-slate-400 text-[10px] font-bold uppercase tracking-widest flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <span>* IVA no incluido. Precios revisables anualmente.</span>
+                    <span class="text-blue-400">Biotech Healthcare Iberia S.L.</span>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE REFERENCIA DE VOLUMEN -->
+            <div class="bg-blue-50/50 border border-blue-100 rounded-[32px] p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-blue-600 p-2 rounded-lg"><i data-lucide="bar-chart-3" class="w-5 h-5 text-white"></i></div>
+                    <div>
+                        <h4 class="font-black text-slate-900 uppercase tracking-tight text-lg">Referencia de Consumo Estimado</h4>
+                        <p class="text-slate-500 text-xs font-bold italic">Los precios de la tarifa superior se han calculado simulando los siguientes tramos de referencia:</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="volume-card"><p class="text-[9px] font-black text-slate-400 uppercase mb-1">Fáquicas</p><p class="text-lg font-black text-blue-700">51-100 <span class="text-[10px]">ud</span></p></div>
+                    <div class="volume-card"><p class="text-[9px] font-black text-slate-400 uppercase mb-1">Trio / Xtense</p><p class="text-lg font-black text-blue-700">101-150 <span class="text-[10px]">ud</span></p></div>
+                    <div class="volume-card"><p class="text-[9px] font-black text-slate-400 uppercase mb-1">SERT / EDOF</p><p class="text-lg font-black text-blue-700">101-200 <span class="text-[10px]">ud</span></p></div>
+                    <div class="volume-card"><p class="text-[9px] font-black text-slate-400 uppercase mb-1">Monofocales</p><p class="text-lg font-black text-blue-700">251-500 <span class="text-[10px]">ud</span></p></div>
+                    <div class="volume-card"><p class="text-[9px] font-black text-slate-400 uppercase mb-1">Viscos</p><p class="text-lg font-black text-blue-700">101-250 <span class="text-[10px]">ud</span></p></div>
+                    <div class="volume-card"><p class="text-[9px] font-black text-slate-400 uppercase mb-1">Vitreoretina</p><p class="text-lg font-black text-blue-700">21-50 <span class="text-[10px]">ud</span></p></div>
+                </div>
+            </div>
+
+            <div id="footer-1" class="confidential-card"></div>
+        </div>
+
+        <!-- PESTAÑA: RAPPEL -->
+        <div id="rappel" class="tab-content space-y-8 animate-in">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Calculadora -->
+                <div class="lg:col-span-2 bg-white p-10 rounded-[48px] shadow-2xl border border-slate-100">
+                    <h4 class="font-black text-3xl uppercase tracking-tighter mb-8 flex items-center gap-4"><i data-lucide="calculator" class="text-blue-600"></i> Simulador de Rappel Anual</h4>
+                    <div class="space-y-12">
+                        <div>
+                            <div class="flex justify-between items-end mb-4">
+                                <label class="text-xs font-black uppercase text-slate-400 tracking-widest">Consumo Anual Estimado (€)</label>
+                                <span id="rappel-val-display" class="text-4xl font-black text-blue-600 tabular-nums">50.000 €</span>
+                            </div>
+                            <input type="range" id="rappel-slider" min="0" max="250000" step="1000" value="50000" oninput="updateRappel()">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100"><p class="text-[10px] font-black text-slate-400 uppercase mb-2">Porcentaje de Rappel</p><p id="rappel-percent" class="text-5xl font-black text-slate-900">1,00%</p></div>
+                            <div class="p-8 bg-blue-600 rounded-3xl shadow-xl shadow-blue-200"><p class="text-[10px] font-black text-blue-100 uppercase mb-2">Abono Total Estimado</p><p id="rappel-cash" class="text-5xl font-black text-white">500 €</p></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tabla de Tramos -->
+                <div class="bg-slate-900 text-white p-10 rounded-[48px] shadow-2xl flex flex-col">
+                    <h4 class="font-black text-xl uppercase mb-8 text-blue-400 tracking-tighter">Tramos de Rappel</h4>
+                    <div class="space-y-6 flex-1 text-sm">
+                        <div class="flex justify-between items-center border-b border-white/10 pb-4"><span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Consumo &ge; 50.000€</span><span class="text-xl font-black">1,00%</span></div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-4"><span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Consumo &ge; 80.000€</span><span class="text-xl font-black">2,00%</span></div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-4"><span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Consumo &ge; 120.000€</span><span class="text-xl font-black">4,00%</span></div>
+                        <div class="flex justify-between items-center pb-4"><span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Consumo &ge; 150.000€</span><span class="text-xl font-black text-emerald-400">5,50%</span></div>
+                    </div>
+                    <div class="mt-8 p-6 bg-white/5 rounded-2xl border border-white/10">
+                        <p class="text-[10px] leading-relaxed text-slate-400 italic">
+                            * El rappel se calculará sobre el volumen neto facturado anual. <br>
+                            * <span class="text-blue-400 font-bold">Nota importante:</span> Las lentes suministradas sin cargo (FOC) no contarán para el cálculo del volumen de rappel.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div id="footer-rappel" class="confidential-card"></div>
+        </div>
+
+        <!-- PESTAÑA: LOGÍSTICA & CONTACTOS -->
+        <div id="logistic" class="tab-content space-y-8 animate-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Logística -->
+                <div class="bg-white p-10 rounded-[48px] border border-slate-100 shadow-xl space-y-8">
+                    <h4 class="font-black text-2xl text-slate-900 uppercase flex items-center gap-4"><i data-lucide="truck" class="text-blue-600"></i> Servicio Logístico Phakic</h4>
+                    <div class="space-y-6">
+                        <!-- Stock 24h -->
+                        <div class="flex justify-between items-start border-b border-slate-50 pb-6">
+                            <div class="max-w-[70%]">
+                                <p class="text-slate-900 font-black">Lentes en Stock</p>
+                                <p class="text-[11px] text-slate-500 font-medium leading-relaxed">
+                                    Tallas 12, 12.5, 13 y 13.5mm. Envío en 24h si el pedido se hace antes de las 13:00h.
+                                </p>
+                            </div>
+                            <div class="text-right"><span class="text-blue-600 font-black text-2xl">24h</span></div>
+                        </div>
+                        <!-- Tóricas -->
+                        <div class="flex justify-between items-start border-b border-slate-50 pb-6">
+                            <div class="max-w-[70%]">
+                                <p class="text-slate-900 font-black">Lentes Tóricas</p>
+                                <p class="text-[11px] text-slate-500 font-medium leading-relaxed">
+                                    De 6 a 21 días en función de la potencia. <span class="text-emerald-600 font-bold">El 80% de las tóricas en 6 días.</span>
+                                </p>
+                            </div>
+                            <div class="text-right"><span class="text-slate-800 font-black text-xl whitespace-nowrap">6 - 21 Días</span></div>
+                        </div>
+                        <!-- Custom -->
+                        <div class="flex justify-between items-start border-b border-slate-50 pb-6">
+                            <div class="max-w-[70%]">
+                                <p class="text-slate-900 font-black">Lentes Custom</p>
+                                <p class="text-[11px] text-slate-500 font-medium leading-relaxed italic">
+                                    Tallas 11, 11.5, 14 y 14.5mm. Potencias > +10D, > -25D en esfera o > +5D en cilindro.
+                                </p>
+                            </div>
+                            <div class="text-right"><span class="text-slate-800 font-black text-xl whitespace-nowrap">33 - 50 Días</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contactos Directos -->
+                    <div class="mt-8 space-y-4">
+                        <h5 class="text-[10px] font-black uppercase text-slate-400 tracking-widest border-b pb-2">Gestión y Soporte</h5>
+                        
+                        <!-- Ly García Vázquez -->
+                        <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-blue-100">
+                            <div class="bg-blue-600 p-2 rounded-lg shadow-sm"><i data-lucide="user-check" class="w-4 h-4 text-white"></i></div>
+                            <div class="flex-1">
+                                <p class="text-xs font-black text-slate-900">Ly García Vázquez (Referencia Madrid)</p>
+                                <div class="flex items-center gap-2">
+                                    <a href="mailto:ly.garcia@biotechhealthcare.com" class="text-[11px] text-blue-600 font-bold underline">ly.garcia@biotechhealthcare.com</a>
+                                    <a href="https://wa.me/34652898188" target="_blank" class="p-1.5 bg-emerald-100 text-emerald-600 rounded-lg hover:bg-emerald-200 transition-colors" title="Contactar por WhatsApp">
+                                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ana Montasell -->
+                        <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl">
+                            <div class="bg-white p-2 rounded-lg shadow-sm"><i data-lucide="receipt" class="w-4 h-4 text-emerald-600"></i></div>
+                            <div class="flex-1">
+                                <p class="text-xs font-black">Ana Montasell (Facturación)</p>
+                                <div class="flex items-center gap-2">
+                                    <a href="mailto:ana.montasell@biotechhealthcare.com" class="text-[11px] text-blue-600 font-bold underline">ana.montasell@biotechhealthcare.com</a>
+                                    <a href="https://wa.me/34609841712" target="_blank" class="p-1.5 bg-emerald-100 text-emerald-600 rounded-lg hover:bg-emerald-200 transition-colors" title="Contactar por WhatsApp">
+                                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pedidos Iberia -->
+                        <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl">
+                            <div class="bg-white p-2 rounded-lg shadow-sm"><i data-lucide="shopping-cart" class="w-4 h-4 text-blue-600"></i></div>
+                            <div><p class="text-xs font-black">Pedidos Iberia</p><a href="mailto:pedidos.iberia@biotechhealthcare.com" class="text-[11px] text-blue-600 font-bold underline">pedidos.iberia@biotechhealthcare.com</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white p-10 rounded-[48px] shadow-2xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-black text-2xl uppercase mb-6 flex items-center gap-4 text-blue-400"><i data-lucide="shield-check"></i> Garantía y Pagos</h4>
+                        <ul class="space-y-4 text-sm font-medium text-slate-400">
+                            <li class="flex gap-3"><i data-lucide="check-circle" class="text-emerald-500 shrink-0" size="18"></i> <span>Plazo máximo devoluciones: 6 meses desde entrega.</span></li>
+                            <li class="flex gap-3"><i data-lucide="alert-triangle" class="text-amber-500 shrink-0" size="18"></i> <span>Custom: No admiten devolución (fabricación personalizada).</span></li>
+                            <li class="flex gap-3"><i data-lucide="credit-card" class="text-emerald-400 shrink-0" size="18"></i> <span class="font-black text-white uppercase">Pago 30 días después de implante.</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="submitReturnRequest()" class="mt-8 bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl transition-all uppercase text-xs tracking-widest flex items-center justify-center gap-3 shadow-xl shadow-blue-900/40">
+                        <i data-lucide="truck"></i> Solicitar Recogida Laservisión
+                    </button>
+                </div>
+            </div>
+            <div id="footer-2" class="confidential-card"></div>
+        </div>
+    </div>
+
+    <script>
+        const phakicStandardDesc = "Tallas: 12, 12.5, 13 y 13.5mm. Puerto central (inc. hipermetrópicas). ACD mín. desde endotelio (inc. hipermetrópicas): 2.8mm. Potencias expresadas en plano intraocular.";
+
+        const products = [
+            // GAMA PHAKIC (ORDEN MANTENIDO)
+            { cat: 'PHAKIC', name: 'Eyecryl Phakic baja potencia', price: 500.00, desc: phakicStandardDesc + " Rango: De +2,75D a -6D con o sin CYL de hasta +5D." },
+            { cat: 'PHAKIC', name: 'Eyecryl Phakic alta potencia (sph)', price: 550.00, desc: phakicStandardDesc + " Rango: De +3D a +10D y de -6,50D a -25D." },
+            { cat: 'PHAKIC', name: 'Eyecryl Phakic alta potencia (tor)', price: 860.00, desc: phakicStandardDesc + " Rango: De +3D a +10D y de -6,50D a -25D con CYL superior a 1D." },
+            { cat: 'PHAKIC', name: 'Eyecryl Phakic alta potencia (tor 0.5D y 1D)', price: 550.00, desc: phakicStandardDesc + " <span class='text-blue-600 font-extrabold'>Facturación especial: cilindros de 0,50D y 1D facturados a precio de esférica (550,00€).</span>", badge: 'upgrade' },
+            { 
+                cat: 'PHAKIC', 
+                name: 'Eyecryl Phakic Custom', 
+                price: 1275.00, 
+                desc: "Tallas: 11, 11.5, 14 y 14.5mm... Fabricación especial para rangos fuera de estándar. ACD mín. desde endotelio: 2.8mm. <br><span class='no-returns-banner'><i data-lucide='alert-circle' class='w-3 h-3'></i> No se admiten devoluciones en estas lentes</span>", 
+                badge: 'special' 
+            },
+            
+            // GAMA OPTIFLEX
+            { cat: 'TRIFOCAL', name: 'Optiflex Trio 3FLA6', price: 330.00, desc: 'Trifocal de 3 piezas para saco capsular.' },
+            { cat: 'TRIFOCAL', name: 'Optiflex Trio TORICA', price: 420.00, desc: 'Trifocal tórica hidrofóbica.' },
+            { cat: 'TRIFOCAL', name: 'Optiflex Trio Plus', price: 385.00, desc: 'Gama Premium Optiflex con óptica Glisten-Free.', badge: 'new' },
+            { cat: 'EDOF', name: 'Optiflex Xtense Comfort Plus', price: 385.00, desc: 'Lente EDOF Refractiva: Visión continua de alta calidad.', badge: 'new' },
+            
+            // MONOFOCALES & EDOF
+            { cat: 'SERT', name: 'Eyecryl SERT', price: 115.00, desc: 'Truly EDOF / not Advanced Monofocal.' },
+            { cat: 'SERT', name: 'Eyecryl SERT Toric cyl 1', price: 210.00, desc: 'Truly EDOF / not Advanced Monofocal.' },
+            { cat: 'SERT', name: 'Eyecryl SERT Toric otros cyls', price: 230.00, desc: 'Truly EDOF / not Advanced Monofocal.' },
+            { cat: 'BIFOCAL', name: 'Eyecryl Actv', price: 210.00, desc: 'Lente bifocal asférica.' },
+            { cat: 'MONOFOCAL', name: 'Eyecryl Plus (hydrophobic)', price: 55.00, desc: 'Hydrophobic not preloaded.' },
+            { cat: 'MONOFOCAL', name: 'Eyecryl 600 (hydrophilic)', price: 45.00, desc: 'Hydrophilic non preloaded.' },
+            { cat: 'MONOFOCAL', name: 'Eyecryl Comfort NY (preloaded)', price: 59.00, desc: 'Preloaded (filtro amarillo).' },
+            { cat: 'MONOFOCAL', name: 'Eyecryl Toric', price: 225.00, desc: 'Monofocal tórica.' },
+
+            // VISCOELÁSTICOS
+            { cat: 'VISCO', name: 'Eyevisc 2% 2ml PFS', price: 9.10, desc: 'HPMC dispersivo.' },
+            { cat: 'VISCO', name: 'Bio Hyalur 1ml PFS', price: 12.45, desc: 'Hialuronato sódico cohesivo.' },
+            { cat: 'VISCO', name: 'Bio Hyalur Plus 1ml PFS', price: 13.90, desc: 'Cohesivo Plus.' },
+            { cat: 'VISCO', name: 'Bio Hyalur HV 1ml PFS', price: 15.50, desc: 'Alta viscosidad.' },
+            { cat: 'VISCO', name: 'Bio Hyalur SV 1ml PFS', price: 16.25, desc: 'Super viscosidad.' },
+            { cat: 'VISCO', name: 'Bio Hyalur Duo (10% and 24%) 1ml', price: 24.45, desc: 'Dúo cohesivo + dispersivo.' },
+            { cat: 'VISCO', name: 'Bio Hyalur CS 1ml PFS', price: 29.00, desc: 'Condroitín Sulfato.' },
+            { cat: 'VISCO', name: 'Bio Hyalur LVD 1ml PFS', price: 34.75, desc: 'Equivalent to Viscoat.' },
+            
+            // OTROS
+            { cat: 'VARIO', name: 'Bio Blue 1ml PFS', price: 12.25, desc: 'SKU FG0275 - Azul de Trypan.' },
+            { cat: 'CTR', name: 'Biovision PMMA CTR (Clear)', price: 28.75, desc: 'Anillo de tensión transparente.' },
+            { cat: 'CTR', name: 'Biovision PMMA CTR (Blue)', price: 30.00, desc: 'Anillo de tensión azul.' },
+            { cat: 'VARIO', name: 'Iris Retractors', price: 51.00, desc: 'Set de retractores de iris.' },
+
+            // VITREORETINA
+            { cat: 'VR', name: 'BioBlue 90 Plus', price: 40.00, desc: 'Colorante VR (ILM blue equivalent).' },
+            { cat: 'VR', name: 'Bio Blue DUO', price: 50.00, desc: 'ILM ERM DUO equivalent.' },
+            { cat: 'VR', name: 'BioSil 10ml', price: 53.00, desc: 'Aceite de silicona.' },
+            { cat: 'VR', name: 'Biosil F 10ml', price: 53.00, desc: 'Silicona fluida.' },
+            { cat: 'VR', name: 'Bio Octane', price: 55.00, desc: 'Perfluoroctano VR.' },
+            { cat: 'VR', name: 'Bio Decaline', price: 55.00, desc: 'Perfluordecalina VR.' },
+            { cat: 'VARIO', name: 'Bioring (par)', price: 265.00, desc: 'Anillos de soporte.' }
+        ];
+
+        function renderIcons() {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function renderProducts() {
+            const list = document.getElementById('product-list');
+            list.innerHTML = products.map(p => {
+                let badgeHTML = p.badge ? `<span class="badge-base badge-${p.badge}">${p.badge.toUpperCase().replace('_',' ')}</span>` : '';
+                return `
+                <tr class="hover:bg-blue-50/30 transition-colors">
+                    <td class="p-6">
+                        <div class="flex items-center"><span class="font-black text-slate-900 text-sm">${p.name}</span>${badgeHTML}</div>
+                        <span class="text-[9px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded font-black tracking-widest mt-1 inline-block">${p.cat}</span>
+                    </td>
+                    <td class="p-6 text-right font-black text-blue-700 text-lg tabular-nums">${p.price.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €</td>
+                    <td class="p-6 text-xs text-slate-500 font-bold leading-relaxed">${p.desc}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function updateRappel() {
+            const val = parseInt(document.getElementById('rappel-slider').value);
+            document.getElementById('rappel-val-display').innerText = val.toLocaleString('es-ES') + ' €';
+            let rate = 0;
+            if (val >= 150000) rate = 0.055;
+            else if (val >= 120000) rate = 0.040;
+            else if (val >= 80000) rate = 0.020;
+            else if (val >= 50000) rate = 0.010;
+            document.getElementById('rappel-percent').innerText = (rate * 100).toFixed(2).replace('.', ',') + '%';
+            document.getElementById('rappel-cash').innerText = (val * rate).toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' €';
+        }
+
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('btn-' + id).classList.add('active');
+            window.scrollTo(0, 0);
+            if(id === 'rappel') updateRappel();
+            renderIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            const confidentialityHTML = `
+                <div class="flex items-start gap-4 text-left border-t border-slate-100 pt-6">
+                    <i data-lucide="lock" class="w-5 h-5 text-slate-400 shrink-0 mt-1"></i>
+                    <div>
+                        <p class="font-black text-slate-800 uppercase tracking-widest text-[10px] mb-2">ACUERDO DE CONFIDENCIALIDAD & CONDICIONES - BIOTECH</p>
+                        <p class="text-slate-500 font-semibold leading-relaxed text-[11px]">
+                            Información confidencial para uso interno de **Laservisión**. Pagos estipulados a **30 días después de implante**. Las lentes sin cargo (FOC) no computan para rappel. Queda prohibida la reproducción o cesión a terceros ajenos a la entidad.
+                        </p>
+                    </div>
+                </div>`;
+            ['footer-1', 'footer-rappel', 'footer-2'].forEach(id => {
+                const el = document.getElementById(id); if(el) el.innerHTML = confidentialityHTML;
+            });
+            renderIcons();
+        });
+
+        function submitReturnRequest() {
+            const recipients = "pedidos.iberia@biotechhealthcare.com,ana.montasell@biotechhealthcare.com,ly.garcia@biotechhealthcare.com";
+            const subject = "Solicitud de Recogida - Laservisión";
+            const body = "Solicitud de recogida para abono/cambio Laservisión.";
+            window.location.href = `mailto:${recipients}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+    </script>
+</body>
+</html>
